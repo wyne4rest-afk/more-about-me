@@ -81,21 +81,23 @@ main { padding: 0 2rem 6rem 3.5rem; }
 }
 .title-text { flex: 1 1 24rem; max-width: 44rem; }
 
-/* ASCII portrait: a fixed light plate with dark ink so it reads the same in light and dark mode */
+/* ASCII portrait: no background, ink follows the page colors; one version per color scheme */
 .portrait {
   flex: none;
   margin: 0;
-  padding: 1rem 1.25rem;
-  background: #f6f7f9;
-  color: #5a1224;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  background: transparent;
+  color: var(--maroon);
   font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
   font-size: 9px;
   line-height: 1.2;
   white-space: pre;
   overflow: hidden;
   user-select: none;
+}
+.portrait-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .portrait-light { display: none; }
+  .portrait-dark { display: block; }
 }
 .title h1 {
   font-size: clamp(2.6rem, 6vw, 4.4rem);
@@ -173,7 +175,7 @@ footer { max-width: 44rem; padding-top: 2rem; border-top: 1px solid var(--line);
   .rail li { margin: 0; }
   main { padding: 0 1.25rem 4rem; }
   .title { padding-top: 2.5rem; }
-  .portrait { display: none; }
+  .portrait, .portrait-light, .portrait-dark { display: none; }
   body { font-size: 1.05rem; }
   .reflection { padding: 1.25rem 1.25rem 0.5rem; }
 }
