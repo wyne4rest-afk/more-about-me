@@ -1,0 +1,161 @@
+:root {
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1d2230;
+  --muted: #5b6272;
+  --maroon: #7a1f33;
+  --maroon-deep: #5a1224;
+  --line: #d9dce3;
+  --mark: #fff1c2;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14161c;
+    --surface: #1b1e26;
+    --ink: #e8eaf0;
+    --muted: #a0a6b5;
+    --maroon: #d27a8e;
+    --maroon-deep: #7a1f33;
+    --line: #2f3340;
+    --mark: #4a3d10;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+a { color: var(--maroon); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+/* Side navigation: the five components are a real sequence, so they are numbered */
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 3rem 1.5rem;
+  border-right: 1px solid var(--line);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.rail p { margin: 0 0 1.5rem; font-weight: 600; color: var(--maroon); }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li { margin: 0 0 0.85rem; }
+.rail a { color: var(--muted); text-decoration: none; display: block; }
+.rail a:hover { color: var(--maroon); }
+.rail .n { display: inline-block; width: 1.4rem; color: var(--maroon); }
+.rail .extra { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+main { padding: 0 2rem 6rem 3.5rem; }
+
+/* Title */
+.title {
+  padding: 4.5rem 0 3rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3rem;
+  max-width: 44rem;
+}
+.title h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+  color: var(--maroon);
+}
+.title .sub { margin: 0; font-style: italic; color: var(--muted); }
+.title .by { margin: 0.5rem 0 0; color: var(--muted); font-size: 1rem; }
+
+/* Prose */
+article { max-width: 44rem; }
+section { padding-top: 1rem; margin-bottom: 3.5rem; }
+h2 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 1.25rem;
+  padding-left: 1rem;
+  border-left: 5px solid var(--maroon);
+}
+h2 .n { color: var(--maroon); margin-right: 0.35rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.25rem; color: var(--maroon); }
+p { margin: 0 0 1.2rem; }
+.lead { font-size: 1.3rem; line-height: 1.6; }
+
+/* The one bold moment: the guiding principle */
+.principle {
+  margin: 2rem 0;
+  padding: 2.25rem 2rem;
+  background: var(--maroon-deep);
+  color: #fff;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.3;
+  font-weight: 500;
+  border-radius: 4px;
+}
+.principle p { margin: 0; }
+
+.placeholder {
+  background: var(--mark);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-style: italic;
+}
+
+/* Reflection and references */
+.reflection {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2rem 2rem 1rem;
+}
+.reflection h2 { margin-top: 0; }
+
+.refs { list-style: none; padding: 0; margin: 0; font-size: 1rem; line-height: 1.6; }
+.refs li { padding-left: 2rem; text-indent: -2rem; margin-bottom: 0.9rem; }
+.note { font-size: 0.95rem; color: var(--muted); font-style: italic; }
+
+footer { max-width: 44rem; padding-top: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem 1.25rem;
+  }
+  .rail ol { display: grid; gap: 0.25rem; }
+  .rail li { margin: 0; }
+  main { padding: 0 1.25rem 4rem; }
+  .title { padding-top: 2.5rem; }
+  body { font-size: 1.05rem; }
+  .reflection { padding: 1.25rem 1.25rem 0.5rem; }
+}
+
+@media print {
+  .rail { display: none; }
+  .layout { display: block; }
+  body { background: #fff; color: #000; }
+}
